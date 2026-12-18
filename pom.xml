@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        "Pai" do projeto: herda do Spring Boot as versões testadas e compatíveis de
+        TODAS as bibliotecas (Hibernate, Jackson, Tomcat...). Por isso as dependências
+        abaixo não têm <version>: o parent já decide.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.chicao</groupId>
+    <artifactId>livraria-api</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>livraria-api</name>
+    <description>API REST de estudos: CRUD de Livros e Autores com Spring Boot</description>
+
+    <properties>
+        <!-- Versão do Java usada para compilar. Spring Boot 3 exige no mínimo 17. -->
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Web: Spring MVC + Tomcat embutido + Jackson (converte JSON <-> objeto Java). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- JPA: Spring Data JPA + Hibernate (ORM que traduz objetos em SQL). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- Validation: Hibernate Validator, implementação do jakarta.validation (@NotBlank, @Email...). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- H2: banco relacional que roda dentro da JVM, em memória. Some quando a app para. -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Testes: JUnit 5 + MockMvc + AssertJ. Só existe na fase de teste. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Permite "mvn spring-boot:run" e gera um .jar executável com "mvn package". -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
