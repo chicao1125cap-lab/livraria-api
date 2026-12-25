@@ -1,5 +1,7 @@
 # Livraria API: CRUD de Livros e Autores (Spring Boot 3 + Java 17)
 
+[![ci](https://github.com/chicao1125cap-lab/livraria-api/actions/workflows/ci.yml/badge.svg)](https://github.com/chicao1125cap-lab/livraria-api/actions/workflows/ci.yml)
+
 Projeto de estudos: uma API REST em camadas com Spring Boot 3.5, JPA/Hibernate, Bean Validation e banco H2 em memória.
 O código tem comentários linha a linha explicando cada anotação.
 
